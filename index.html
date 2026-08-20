@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The History of Agriculture and Iron - Academic Reading Practice</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4efe6;
+      --card-bg: #ffffff;
+      --card-alt: #faf8f5;
+      --border-color: #e4dcd0;
+      --text-main: #2d261e;
+      --text-muted: #6b5e51;
+      --accent-color: #c2410c;
+      --accent-hover: #9a3412;
+      --vintage-gold: #b45309;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --correct-text: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #b91c1c;
+      --explanation-bg: #eff6ff;
+      --explanation-border: #3b82f6;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Top Banner Header */
+    .top-header {
+      background-color: #2c221e;
+      color: #e6dfd5;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      border-bottom: 3px solid var(--vintage-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-header .author-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .top-header .badge-tag {
+      background-color: var(--vintage-gold);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+
+    /* 2 Column Layout */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .reading-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reading Column (Left) */
+    .reading-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .article-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--vintage-gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .article-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e1b18;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .article-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .reading-content {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #24201d;
+    }
+
+    .paragraph-block {
+      margin-bottom: 22px;
+      text-align: justify;
+      position: relative;
+    }
+
+    .para-letter {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--vintage-gold);
+      margin-right: 6px;
+      font-size: 1.15rem;
+    }
+
+    /* Academic Vocabulary Mark */
+    .vocab-mark {
+      border-bottom: 1.5px dotted var(--accent-color);
+      color: var(--accent-color);
+      font-weight: 600;
+      cursor: pointer;
+      padding-bottom: 1px;
+      transition: background-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .vocab-mark:hover {
+      background-color: rgba(194, 65, 12, 0.08);
+      color: var(--accent-hover);
+    }
+
+    /* Vocabulary Popup */
+    .vocab-popup {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid #d97706;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      width: 320px;
+      z-index: 1000;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #1f2937;
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .popup-word-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .popup-type-tag {
+      background-color: #ffedd5;
+      color: #c2410c;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .popup-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #9ca3af;
+      padding: 0 4px;
+    }
+
+    .popup-close:hover {
+      color: #374151;
+    }
+
+    .popup-ipa {
+      color: #6b7280;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-family: monospace;
+    }
+
+    .btn-audio {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s;
+    }
+
+    .btn-audio:hover {
+      transform: scale(1.15);
+    }
+
+    .popup-meaning {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .popup-synonyms {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+      background: #f9fafb;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .popup-quote {
+      font-size: 0.82rem;
+      color: #6b7280;
+      font-style: italic;
+      border-left: 2px solid var(--accent-color);
+      padding-left: 8px;
+    }
+
+    /* Vocabulary Summary Table */
+    .vocab-table-wrapper {
+      margin-top: 40px;
+      border-top: 2px solid var(--border-color);
+      padding-top: 25px;
+    }
+
+    .vocab-table-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: #2c221e;
+      margin-bottom: 16px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .vocab-table th {
+      background-color: #2c221e;
+      color: #f4efe6;
+      font-weight: 600;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .vocab-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1ece4;
+      color: #374151;
+    }
+
+    .vocab-table tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    .vocab-table tr:hover {
+      background-color: #f4eee4;
+    }
+
+    .vocab-table .word-cell {
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    /* Right Column: Quiz Section */
+    .quiz-column {
+      position: relative;
+    }
+
+    /* Sticky Score Header */
+    .score-sticky-bar {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      background: #2c221e;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border: 1px solid #4a3b34;
+    }
+
+    .score-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-display {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fbbf24;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Reference Box for Headings */
+    .headings-box {
+      background-color: #faf8f5;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .headings-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--vintage-gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .headings-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .headings-list li {
+      color: #4b5563;
+      line-height: 1.4;
+    }
+
+    .headings-list strong {
+      color: #1f2937;
+      font-family: 'Cinzel', serif;
+    }
+
+    .question-item {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #1f2937;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .select-heading {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fafaf9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      color: #1f2937;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .select-heading:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.15);
+    }
+
+    .select-heading.is-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 600;
+    }
+
+    .select-heading.is-wrong {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+      font-weight: 600;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: var(--explanation-bg);
+      border-left: 4px solid var(--explanation-border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+
+    .exp-evidence {
+      color: #1e40af;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .exp-text {
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      display: flex;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-submit {
+      background-color: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-reset {
+      background-color: #6b7280;
+      color: #fff;
+    }
+
+    .btn-reset:hover {
+      background-color: #4b5563;
+    }
+
+    /* Mobile Responsive tweaks */
+    @media (max-width: 640px) {
+      .reading-card {
+        padding: 22px 18px;
+      }
+      .quiz-card {
+        padding: 20px 16px;
+      }
+      .article-title {
+        font-size: 1.55rem;
+      }
+      .reading-content {
+        font-size: 1rem;
+      }
+      .score-sticky-bar {
+        padding: 10px 14px;
+      }
+      .score-title {
+        font-size: 0.9rem;
+      }
+      .score-display {
+        font-size: 1.1rem;
+      }
+      .vocab-popup {
+        width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Informational Banner -->
+  <header class="top-header">
+    <div class="author-badge">
+      <span class="badge-tag">Academic Reading</span>
+      <span>Đỗ Thị Huyền THCS Thân Nhân Trung 0982036952 - Academic Reading</span>
+    </div>
+    <div style="font-size: 0.8rem; opacity: 0.85;">Đề: THE HISTORY OF AGRICULTURE AND IRON</div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    <main class="reading-layout">
+
+      <!-- LEFT COLUMN: Reading Article & Vocabulary -->
+      <section class="reading-column">
+        <article class="reading-card">
+          <div class="article-header">
+            <div class="article-tag">IELTS Academic Reading • Matching Headings</div>
+            <h1 class="article-title">THE HISTORY OF AGRICULTURE AND IRON</h1>
+            <p class="article-subtitle">The historical spread of farming, metallurgy, and migrations across ancient Africa</p>
+          </div>
+
+          <div class="reading-content" id="passageContent">
+            <!-- Paragraph A -->
+            <p class="paragraph-block">
+              <span class="para-letter">[A]</span>
+              There is evidence of agriculture in Africa prior to 3000 B.C. It may have developed independently, but many scholars believe that the spread of agriculture and iron throughout Africa linked it to the major centers of the Near East and Mediterranean world. The drying up of what is now the Sahara desert had pushed many peoples to the south into sub-Saharan Africa. These settled at first in <span class="vocab-mark" data-word="scattered" data-type="adj" data-ipa="/ˈskætəd/" data-meaning="rải rác, phân tán" data-synonym="dispersed, spread out" data-quote="settled at first in scattered hunting-gathering bands">scattered</span> hunting-gathering bands, although in some places near lakes and rivers, people who fished, with a more secure food supply, lived in larger population concentrations. Agriculture seems to have reached these people from the Near East, since the first <span class="vocab-mark" data-word="domesticate" data-type="verb" data-ipa="/dəˈmestɪkeɪt/" data-meaning="thuần hóa (cây trồng/vật nuôi)" data-synonym="cultivate, tame" data-quote="the first domesticated crops were millets and sorghums">domesticated</span> crops were millets and sorghums whose origins are not African but West Asian. Once the idea of planting <span class="vocab-mark" data-word="diffuse" data-type="verb" data-ipa="/dɪˈfjuːz/" data-meaning="lan tỏa, khuếch tán" data-synonym="spread, disperse, propagate" data-quote="Once the idea of planting diffused">diffused</span>, Africans began to develop their own crops, such as certain varieties of rice, and they demonstrated a continued <span class="vocab-mark" data-word="receptiveness" data-type="noun" data-ipa="/rɪˌsepˈtɪvnəs/" data-meaning="khả năng sẵn sàng tiếp thu, đón nhận" data-synonym="openness, responsiveness, willingness" data-quote="demonstrated a continued receptiveness to new imports">receptiveness</span> to new imports. The proposed areas of the domestication of African crops lie in a band that extends from Ethiopia across southern Sudan to West Africa. Subsequently, other crops, such as bananas, were introduced from Southeast Asia.
+            </p>
+
+            <!-- Paragraph B -->
+            <p class="paragraph-block">
+              <span class="para-letter">[B]</span>
+              <span class="vocab-mark" data-word="livestock" data-type="noun" data-ipa="/ˈlaɪvstɒk/" data-meaning="gia súc, vật nuôi trang trại" data-synonym="farm animals, cattle" data-quote="Livestock also came from outside Africa">Livestock</span> also came from outside Africa. Cattle were introduced from Asia, as probably were domestic sheep and goats. Horses were apparently introduced by the Hyksos <span class="vocab-mark" data-word="invader" data-type="noun" data-ipa="/ɪnˈveɪdər/" data-meaning="kẻ xâm lược" data-synonym="attacker, raider, aggressor" data-quote="introduced by the Hyksos invaders of Egypt">invaders</span> of Egypt (1780-1560 B.C.) and then spread across the Sudan to West Africa. Rock paintings in the Sahara indicate that horses and <span class="vocab-mark" data-word="chariot" data-type="noun" data-ipa="/ˈtʃæriət/" data-meaning="xe ngựa kéo (dùng trong chiến trận)" data-synonym="carriage, war cart" data-quote="horses and chariots were used to traverse the desert">chariots</span> were used to <span class="vocab-mark" data-word="traverse" data-type="verb" data-ipa="/trəˈvɜːs/" data-meaning="băng qua, đi qua" data-synonym="cross, pass through, navigate" data-quote="used to traverse the desert">traverse</span> the desert and that by 300-200 B.C, there were trade routes across the Sahara. Horses were adopted by peoples of the West African savannah, and later their powerful <span class="vocab-mark" data-word="cavalry" data-type="noun" data-ipa="/ˈkævlri/" data-meaning="kỵ binh, quân đội cưỡi ngựa" data-synonym="mounted troops, horsemen" data-quote="their powerful cavalry forces allowed them to carve out large empires">cavalry</span> forces allowed them to <span class="vocab-mark" data-word="carve out" data-type="verb" data-ipa="/kɑːv aʊt/" data-meaning="tạo dựng nên, gầy dựng (đế chế)" data-synonym="establish, create, forge" data-quote="allowed them to carve out large empires">carve out</span> large empires. Finally, the camel was introduced around the first century A.D. This was an important <span class="vocab-mark" data-word="innovation" data-type="noun" data-ipa="/ˌɪnəˈveɪʃn/" data-meaning="sáng kiến, sự đổi mới đột phá" data-synonym="novelty, breakthrough, revolution" data-quote="This was an important innovation">innovation</span>, because the camel's ability to <span class="vocab-mark" data-word="thrive" data-type="verb" data-ipa="/θraɪv/" data-meaning="sinh trưởng phát triển mạnh" data-synonym="flourish, prosper, bloom" data-quote="the camel's ability to thrive in harsh desert conditions">thrive</span> in harsh desert conditions and to carry large loads cheaply made it an effective and efficient means of transportation. The camel transformed the desert from a barrier into a still difficult, but more <span class="vocab-mark" data-word="accessible" data-type="adj" data-ipa="/əkˈsesəbl/" data-meaning="dễ tiếp cận, có thể qua lại được" data-synonym="reachable, approachable" data-quote="a still difficult, but more accessible, route of trade">accessible</span>, route of trade and communication.
+            </p>
+
+            <!-- Paragraph C -->
+            <p class="paragraph-block">
+              <span class="para-letter">[C]</span>
+              Iron came from West Asia, although its routes of diffusion were somewhat different than those of agriculture. Most of Africa presents a curious case in which societies moved directly from a technology of stone to iron without passing through the <span class="vocab-mark" data-word="intermediate" data-type="adj" data-ipa="/ˌɪntəˈmiːdiət/" data-meaning="trung gian, chuyển tiếp" data-synonym="transitional, middle, midway" data-quote="without passing through the intermediate stage of copper or bronze">intermediate</span> stage of copper or bronze <span class="vocab-mark" data-word="metallurgy" data-type="noun" data-ipa="/məˈtælədʒi/" data-meaning="ngành luyện kim" data-synonym="metalworking, metal craft" data-quote="copper or bronze metallurgy">metallurgy</span>, although some early copperworking sites have been found in West Africa. Knowledge of iron making <span class="vocab-mark" data-word="penetrate" data-type="verb" data-ipa="/ˈpenətreɪt/" data-meaning="thâm nhập, lan sâu vào" data-synonym="infiltrate, pierce, permeate" data-quote="Knowledge of iron making penetrated into the forests">penetrated</span> into the forests and savannahs of West Africa at roughly the same time that iron making was reaching Europe. Evidence of iron making has been found in Nigeria, Ghana, and Mali.
+            </p>
+
+            <!-- Paragraph D -->
+            <p class="paragraph-block">
+              <span class="para-letter">[D]</span>
+              This technological shift caused <span class="vocab-mark" data-word="profound" data-type="adj" data-ipa="/prəˈfaʊnd/" data-meaning="sâu sắc, to lớn" data-synonym="deep, significant, far-reaching" data-quote="caused profound changes in the complexity of African societies">profound</span> changes in the complexity of African societies. Iron represented power. In West Africa the <span class="vocab-mark" data-word="blacksmith" data-type="noun" data-ipa="/ˈblæksmɪθ/" data-meaning="thợ rèn" data-synonym="ironworker, forger" data-quote="the blacksmith who made tools and weapons had an important place">blacksmith</span> who made tools and weapons had an important place in society, often with special religious powers and functions. Iron hoes, which made the land more <span class="vocab-mark" data-word="productive" data-type="adj" data-ipa="/prəˈdʌktɪv/" data-meaning="năng suất, màu mỡ" data-synonym="fertile, high-yielding, fruitful" data-quote="made the land more productive">productive</span>, and iron weapons, which made the warrior more powerful, had <span class="vocab-mark" data-word="symbolic" data-type="adj" data-ipa="/sɪmˈbɒlɪk/" data-meaning="mang tính biểu tượng" data-synonym="representative, emblematic, figurative" data-quote="had symbolic meaning in a number of West African societies">symbolic</span> meaning in a number of West African societies. Those who knew the secrets of making iron gained <span class="vocab-mark" data-word="ritual" data-type="adj" data-ipa="/ˈrɪtʃuəl/" data-meaning="nghi lễ, mang tính thờ phụng" data-synonym="ceremonial, sacramental, religious" data-quote="gained ritual and sometimes political power">ritual</span> and sometimes political power.
+            </p>
+
+            <!-- Paragraph E -->
+            <p class="paragraph-block">
+              <span class="para-letter">[E]</span>
+              Unlike in the Americas, where metallurgy was a very late and limited development, Africans had iron from a relatively early date, developing <span class="vocab-mark" data-word="ingenious" data-type="adj" data-ipa="/ɪnˈdʒiːniəs/" data-meaning="khéo léo, tài tình, thông minh" data-synonym="clever, brilliant, inventive" data-quote="developing ingenious furnaces to produce the high heat">ingenious</span> <span class="vocab-mark" data-word="furnace" data-type="noun" data-ipa="/ˈfɜːnɪs/" data-meaning="lò luyện kim, lò nung" data-synonym="kiln, oven, smelter" data-quote="developing ingenious furnaces to produce the high heat">furnaces</span> to produce the high heat needed for production and to control the amount of air that reached the carbon and <span class="vocab-mark" data-word="iron ore" data-type="noun" data-ipa="/ˌaɪən ˈɔːr/" data-meaning="quặng sắt" data-synonym="mineral rock, raw iron" data-quote="reached the carbon and iron ore necessary for making iron">iron ore</span> necessary for making iron. Much of Africa moved right into the Iron Age, taking the basic technology and <span class="vocab-mark" data-word="adapt" data-type="verb" data-ipa="/əˈdæpt/" data-meaning="thích nghi, điều chỉnh cho phù hợp" data-synonym="adjust, modify, tailor" data-quote="adapting it to local conditions and resources">adapting</span> it to local conditions and resources.
+            </p>
+
+            <!-- Paragraph F -->
+            <p class="paragraph-block">
+              <span class="para-letter">[F]</span>
+              The diffusion of agriculture and later of iron was accompanied by a great movement of people who may have carried these innovations. These people probably originated in eastern Nigeria. Their migration may have been <span class="vocab-mark" data-word="set in motion" data-type="idiom" data-ipa="/set ɪn ˈməʊʃn/" data-meaning="khởi xướng, kích hoạt diễn ra" data-synonym="triggered, initiated, started" data-quote="Their migration may have been set in motion">set in motion</span> by an increase in population caused by a movement of peoples fleeing the <span class="vocab-mark" data-word="desiccation" data-type="noun" data-ipa="/ˌdesɪˈkeɪʃn/" data-meaning="sự khô hạn, sự hạn hán làm khô kiệt" data-synonym="drying up, dehydration, aridity" data-quote="fleeing the desiccation, or drying up, of the Sahara">desiccation</span>, or drying up, of the Sahara. They spoke a language, proto-Bantu ("bantu" means "the people"), which is the parent tongue of a large number of Bantu languages still spoken throughout sub-Saharan Africa. Why and how these people spread out into central and southern Africa remains a mystery, but archaeologists believe that their iron weapons allowed them to conquer their hunting-gathering <span class="vocab-mark" data-word="opponent" data-type="noun" data-ipa="/əˈpəʊnənt/" data-meaning="đối thủ, phe đối địch" data-synonym="rival, adversary, foe" data-quote="conquer their hunting-gathering opponents">opponents</span>, who still used stone <span class="vocab-mark" data-word="implement" data-type="noun" data-ipa="/ˈɪmplɪmənt/" data-meaning="dụng cụ, nông cụ" data-synonym="tool, utensil, instrument" data-quote="who still used stone implements">implements</span>. Still, the process is uncertain, and peaceful migration - or simply rapid <span class="vocab-mark" data-word="demographic" data-type="adj" data-ipa="/ˌdeməˈɡræfɪk/" data-meaning="thuộc về nhân khẩu học, dân số" data-synonym="population-related" data-quote="rapid demographic growth">demographic</span> growth - may have also caused the Bantu explosion.
+            </p>
+          </div>
+
+          <!-- Vocabulary Table -->
+          <div class="vocab-table-wrapper">
+            <h3 class="vocab-table-title">📖 Academic Vocabulary & Key Terms</h3>
+            <div class="table-container">
+              <table class="vocab-table">
+                <thead>
+                  <tr>
+                    <th>📖 Word / Phrase</th>
+                    <th>🔊 IPA</th>
+                    <th>🇻🇳 Meaning</th>
+                    <th>🔁 Synonym(s)</th>
+                  </tr>
+                </thead>
+                <tbody id="vocabTableBody">
+                  <!-- Rendered via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: Interactive Quiz & Sticky Header -->
+      <section class="quiz-column">
+        <!-- Sticky Score Display -->
+        <div class="score-sticky-bar">
+          <div class="score-title">
+            <span>📊</span> READING SCORE:
+          </div>
+          <div class="score-display" id="scoreDisplay">0 / 6</div>
+        </div>
+
+        <div class="quiz-card">
+          <!-- List of Headings Reference Box -->
+          <div class="headings-box">
+            <h3>List of Headings</h3>
+            <ul class="headings-list">
+              <li><strong>i.</strong> The profound impact of the use of tools on society</li>
+              <li><strong>ii.</strong> Trade in metal ore between continents begins</li>
+              <li><strong>iii.</strong> The use of domestic animals for farming and travel</li>
+              <li><strong>iv.</strong> How alloys like copper were created</li>
+              <li><strong>v.</strong> One of the first continents to use metal</li>
+              <li><strong>vi.</strong> The story of the development of metal tools</li>
+              <li><strong>vii.</strong> How the first crops were introduced to Africa</li>
+              <li><strong>viii.</strong> A nation using metal weapons to subdue their neighbours</li>
+              <li><strong>ix.</strong> The drying of north Africa leading to the movement of people and the further spread of metal technology across the continent</li>
+              <li><strong>x.</strong> Metal working replacing the use of stone tools</li>
+            </ul>
+          </div>
+
+          <form id="quizForm">
+            <div id="questionsContainer"></div>
+            <div class="actions-bar">
+              <button type="button" class="btn btn-submit" onclick="gradeQuiz()">✅ Chấm điểm</button>
+              <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 Làm lại</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Shared Vocabulary Popup Element -->
+  <div id="vocabPopup" class="vocab-popup">
+    <div class="popup-header">
+      <div>
+        <span class="popup-word-title" id="popWord">Word</span>
+        <span class="popup-type-tag" id="popType">noun</span>
+      </div>
+      <button class="popup-close" onclick="closePopup()">&times;</button>
+    </div>
+    <div class="popup-ipa">
+      <span id="popIpa">/ipa/</span>
+      <button class="btn-audio" onclick="speakCurrentWord()" title="Nghe phát âm">🔊</button>
+    </div>
+    <div class="popup-meaning" id="popMeaning">Nghĩa tiếng Việt</div>
+    <div class="popup-synonyms" id="popSynonym">🔁 <strong>Synonyms:</strong> <span></span></div>
+    <div class="popup-quote" id="popQuote">"Trích dẫn bài đọc..."</div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // 1. Vocabulary Dataset
+    const vocabList = [
+      { word: "scattered", type: "adj", ipa: "/ˈskætəd/", meaning: "rải rác, thưa thớt, phân tán", synonym: "dispersed, spread out, sporadic" },
+      { word: "domesticate", type: "verb", ipa: "/dəˈmestɪkeɪt/", meaning: "thuần hóa (động vật, cây trồng)", synonym: "cultivate, tame, breed" },
+      { word: "diffuse", type: "verb", ipa: "/dɪˈfjuːz/", meaning: "lan tỏa, truyền bá, khuếch tán", synonym: "spread, disperse, propagate" },
+      { word: "receptiveness", type: "noun", ipa: "/rɪˌsepˈtɪvnəs/", meaning: "sự cởi mở, sẵn sàng tiếp thu cái mới", synonym: "openness, responsiveness, willingness" },
+      { word: "livestock", type: "noun", ipa: "/ˈlaɪvstɒk/", meaning: "vật nuôi, gia súc nông trại", synonym: "farm animals, cattle" },
+      { word: "invader", type: "noun", ipa: "/ɪnˈveɪdər/", meaning: "kẻ xâm lược, quân xâm lăng", synonym: "attacker, raider, aggressor" },
+      { word: "chariot", type: "noun", ipa: "/ˈtʃæriət/", meaning: "xe hai bánh do ngựa kéo trong chiến trận", synonym: "carriage, war cart" },
+      { word: "traverse", type: "verb", ipa: "/trəˈvɜːs/", meaning: "đi qua, vượt qua một vùng hiểm trở", synonym: "cross, pass through, navigate" },
+      { word: "cavalry", type: "noun", ipa: "/ˈkævlri/", meaning: "kỵ binh, đội quân chiến đấu trên lưng ngựa", synonym: "mounted troops, horse soldiers" },
+      { word: "carve out", type: "verb", ipa: "/kɑːv aʊt/", meaning: "gầy dựng, thiết lập nên (đế chế/danh tiếng)", synonym: "establish, forge, create" },
+      { word: "innovation", type: "noun", ipa: "/ˌɪnəˈveɪʃn/", meaning: "sự đổi mới, phát minh mang tính bước ngoặt", synonym: "novelty, breakthrough, advancement" },
+      { word: "thrive", type: "verb", ipa: "/θraɪv/", meaning: "sinh trưởng, phát triển mạnh mẽ", synonym: "flourish, prosper, blossom" },
+      { word: "accessible", type: "adj", ipa: "/əkˈsesəbl/", meaning: "dễ tiếp cận, có thể đi lại được", synonym: "reachable, approachable, attainable" },
+      { word: "intermediate", type: "adj", ipa: "/ˌɪntəˈmiːdiət/", meaning: "trung gian, chuyển tiếp ở giữa", synonym: "transitional, middle, midway" },
+      { word: "metallurgy", type: "noun", ipa: "/məˈtælədʒi/", meaning: "ngành luyện kim, kỹ thuật chế tác kim loại", synonym: "metalworking, metal smelting" },
+      { word: "penetrate", type: "verb", ipa: "/ˈpenətreɪt/", meaning: "thâm nhập, lan truyền sâu vào bên trong", synonym: "infiltrate, permeate, pierce" },
+      { word: "profound", type: "adj", ipa: "/prəˈfaʊnd/", meaning: "sâu sắc, có tầm ảnh hưởng lớn", synonym: "deep, significant, immense" },
+      { word: "blacksmith", type: "noun", ipa: "/ˈblæksmɪθ/", meaning: "thợ rèn sắt", synonym: "forger, iron craftsman" },
+      { word: "productive", type: "adj", ipa: "/prəˈdʌktɪv/", meaning: "năng suất, phì nhiêu, màu mỡ", synonym: "fertile, high-yielding, prolific" },
+      { word: "symbolic", type: "adj", ipa: "/sɪmˈbɒlɪk/", meaning: "mang tính biểu tượng", synonym: "representative, emblematic, figurative" },
+      { word: "ritual", type: "adj", ipa: "/ˈrɪtʃuəl/", meaning: "thuộc về lễ nghi, nghi thức tôn giáo", synonym: "ceremonial, sacramental" },
+      { word: "ingenious", type: "adj", ipa: "/ɪnˈdʒiːniəs/", meaning: "tài tình, khéo léo, phát minh độc đáo", synonym: "clever, brilliant, inventive" },
+      { word: "furnace", type: "noun", ipa: "/ˈfɜːnɪs/", meaning: "lò luyện kim nung nhiệt độ cao", synonym: "smelter, kiln, oven" },
+      { word: "iron ore", type: "noun", ipa: "/ˌaɪən ˈɔːr/", meaning: "quặng sắt tự nhiên", synonym: "raw iron rock" },
+      { word: "adapt", type: "verb", ipa: "/əˈdæpt/", meaning: "thích ứng, cải biến cho phù hợp", synonym: "adjust, modify, customize" },
+      { word: "set in motion", type: "idiom", ipa: "/set ɪn ˈməʊʃn/", meaning: "khởi xướng, làm cho quá trình bắt đầu chuyển động", synonym: "trigger, initiate, launch" },
+      { word: "desiccation", type: "noun", ipa: "/ˌdesɪˈkeɪʃn/", meaning: "sự khô hạn, quá trình khô cạn hoàn toàn", synonym: "drying up, dehydration, aridity" },
+      { word: "opponent", type: "noun", ipa: "/əˈpəʊnənt/", meaning: "đối thủ, phe chống đối", synonym: "adversary, rival, competitor" },
+      { word: "implement", type: "noun", ipa: "/ˈɪmplɪmənt/", meaning: "công cụ, nông cụ, dụng cụ làm việc", synonym: "tool, instrument, apparatus" },
+      { word: "demographic", type: "adj", ipa: "/ˌdeməˈɡræfɪk/", meaning: "thuộc về nhân khẩu học, biến động dân số", synonym: "population-based" }
+    ];
+
+    // Populate Vocab Table
+    function renderVocabTable() {
+      const tbody = document.getElementById("vocabTableBody");
+      tbody.innerHTML = vocabList.map(item => `
+        <tr>
+          <td class="word-cell">
+            ${item.word} <span style="font-size:0.75rem; color:#6b7280; font-weight:normal;">(${item.type})</span>
+          </td>
+          <td style="font-family: monospace; color: #4b5563;">
+            ${item.ipa} 
+            <button class="btn-audio" onclick="speakText('${item.word}')" title="Phát âm" style="font-size:0.85rem;">🔊</button>
+          </td>
+          <td>${item.meaning}</td>
+          <td style="font-size: 0.83rem; color: #4b5563;">${item.synonym}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 2. Interactive Popup Handler
+    const popup = document.getElementById("vocabPopup");
+    let currentSpeakingWord = "";
+
+    document.querySelectorAll(".vocab-mark").forEach(mark => {
+      mark.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const word = this.getAttribute("data-word");
+        const type = this.getAttribute("data-type");
+        const ipa = this.getAttribute("data-ipa");
+        const meaning = this.getAttribute("data-meaning");
+        const synonym = this.getAttribute("data-synonym");
+        const quote = this.getAttribute("data-quote");
+
+        document.getElementById("popWord").innerText = word;
+        document.getElementById("popType").innerText = type;
+        document.getElementById("popIpa").innerText = ipa;
+        document.getElementById("popMeaning").innerText = meaning;
+        document.getElementById("popSynonym").querySelector("span").innerText = synonym;
+        document.getElementById("popQuote").innerText = `"${quote}"`;
+        currentSpeakingWord = word;
+
+        const rect = this.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+
+        popup.style.display = "block";
+        
+        let topPos = rect.bottom + scrollTop + 8;
+        let leftPos = rect.left + scrollLeft;
+
+        if (leftPos + 320 > window.innerWidth) {
+          leftPos = window.innerWidth - 335;
+        }
+        if (leftPos < 10) leftPos = 10;
+
+        popup.style.top = `${topPos}px`;
+        popup.style.left = `${leftPos}px`;
+      });
+    });
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    document.addEventListener("click", function(e) {
+      if (popup.style.display === "block" && !popup.contains(e.target) && !e.target.classList.contains("vocab-mark")) {
+        closePopup();
+      }
+    });
+
+    function speakCurrentWord() {
+      if (currentSpeakingWord) speakText(currentSpeakingWord);
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // 3. Quiz Data & Rendering
+    const headingsData = [
+      { key: "i", text: "i. The profound impact of the use of tools on society" },
+      { key: "ii", text: "ii. Trade in metal ore between continents begins" },
+      { key: "iii", text: "iii. The use of domestic animals for farming and travel" },
+      { key: "iv", text: "iv. How alloys like copper were created" },
+      { key: "v", text: "v. One of the first continents to use metal" },
+      { key: "vi", text: "vi. The story of the development of metal tools" },
+      { key: "vii", text: "vii. How the first crops were introduced to Africa" },
+      { key: "viii", text: "viii. A nation using metal weapons to subdue their neighbours" },
+      { key: "ix", text: "ix. The drying of north Africa leading to the movement of people and the further spread of metal technology across the continent" },
+      { key: "x", text: "x. Metal working replacing the use of stone tools" }
+    ];
+
+    const questionsData = [
+      {
+        id: 1,
+        section: "Section A",
+        correct: "vii",
+        evidence: "Đoạn [A]: \"Agriculture seems to have reached these people from the Near East, since the first domesticated crops were millets and sorghums whose origins are not African but West Asian. Once the idea of planting diffused, Africans began to develop their own crops... Subsequently, other crops, such as bananas, were introduced from Southeast Asia.\"",
+        explanation: "Đoạn A tập trung trình bày nguồn gốc và con đường các loại cây trồng đầu tiên (kê, lúa miến, lúa, chuối) được du nhập và gieo trồng tại châu Phi (How the first crops were introduced to Africa)."
+      },
+      {
+        id: 2,
+        section: "Section B",
+        correct: "iii",
+        evidence: "Đoạn [B]: \"Livestock also came from outside Africa. Cattle were introduced from Asia, as probably were domestic sheep and goats... Finally, the camel was introduced around the first century A.D... made it an effective and efficient means of transportation.\"",
+        explanation: "Đoạn B miêu tả việc du nhập và sử dụng các loài động vật đã thuần hóa (gia súc, cừu, dê, ngựa cho kỵ binh, và lạc đà để vận tải/vượt sa mạc) phục vụ trồng trọt và đi lại (The use of domestic animals for farming and travel)."
+      },
+      {
+        id: 3,
+        section: "Section C",
+        correct: "x",
+        evidence: "Đoạn [C]: \"Most of Africa presents a curious case in which societies moved directly from a technology of stone to iron without passing through the intermediate stage of copper or bronze metallurgy...\"",
+        explanation: "Đoạn C giải thích hiện tượng đặc biệt của châu Phi khi các xã hội chuyển thẳng từ công cụ đồ đá sang đồ sắt mà bỏ qua giai đoạn đồ đồng (Metal working replacing the use of stone tools)."
+      },
+      {
+        id: 4,
+        section: "Section D",
+        correct: "i",
+        evidence: "Đoạn [D]: \"This technological shift caused profound changes in the complexity of African societies. Iron represented power. In West Africa the blacksmith who made tools and weapons had an important place in society... gained ritual and sometimes political power.\"",
+        explanation: "Đoạn D phân tích những tác động sâu sắc của đồ sắt và công cụ kim loại đến cấu trúc xã hội, phân cấp quyền lực chính trị và vai trò tôn giáo của thợ rèn (The profound impact of the use of tools on society)."
+      },
+      {
+        id: 5,
+        section: "Section E",
+        correct: "v",
+        evidence: "Đoạn [E]: \"Unlike in the Americas, where metallurgy was a very late and limited development, Africans had iron from a relatively early date, developing ingenious furnaces to produce the high heat needed...\"",
+        explanation: "Đoạn E so sánh châu Phi với các châu lục khác và nhấn mạnh châu Phi là một trong những nơi làm chủ công nghệ luyện kim từ rất sớm với lò nung tài tình (One of the first continents to use metal)."
+      },
+      {
+        id: 6,
+        section: "Section F",
+        correct: "ix",
+        evidence: "Đoạn [F]: \"The diffusion of agriculture and later of iron was accompanied by a great movement of people... Their migration may have been set in motion by an increase in population caused by a movement of peoples fleeing the desiccation, or drying up, of the Sahara...\"",
+        explanation: "Đoạn F giải thích hiện tượng sa mạc Sahara bị khô cằn hoá (desiccation/drying of north Africa) đã thúc đẩy các cuộc di cư lớn (nhóm người nói tiếng Bantu mang vũ khí sắt lan tỏa ra toàn bộ châu lục) (The drying of north Africa leading to the movement of people and the further spread of metal technology across the continent)."
+      }
+    ];
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = questionsData.map(q => `
+        <div class="question-item" id="q-block-${q.id}">
+          <div class="question-title">Question ${q.id}. ${q.section}</div>
+          <select class="select-heading" id="select-${q.id}">
+            <option value="">-- Chọn tiêu đề phù hợp (Choose Heading) --</option>
+            ${headingsData.map(h => `<option value="${h.key}">${h.text}</option>`).join('')}
+          </select>
+          <div class="explanation-box" id="exp-${q.id}">
+            <div class="exp-evidence">🎯 <strong>Dẫn chứng:</strong> ${q.evidence}</div>
+            <div class="exp-text">💡 <strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 4. Grading Function
+    function gradeQuiz() {
+      let score = 0;
+      const total = questionsData.length;
+
+      questionsData.forEach(q => {
+        const selectElem = document.getElementById(`select-${q.id}`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        const userChoice = selectElem.value;
+
+        // Reset classes
+        selectElem.classList.remove('is-correct', 'is-wrong');
+
+        if (userChoice === q.correct) {
+          score++;
+          selectElem.classList.add('is-correct');
+        } else {
+          selectElem.classList.add('is-wrong');
+        }
+
+        // Show explanation
+        expBox.style.display = "block";
+      });
+
+      // Update sticky score header
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      scoreDisplay.innerText = `${score} / ${total}`;
+      scoreDisplay.style.color = score >= 5 ? "#4ade80" : score >= 3 ? "#fbbf24" : "#f87171";
+    }
+
+    // 5. Reset Function
+    function resetQuiz() {
+      document.getElementById("quizForm").reset();
+      
+      questionsData.forEach(q => {
+        const selectElem = document.getElementById(`select-${q.id}`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        selectElem.classList.remove('is-correct', 'is-wrong');
+        expBox.style.display = "none";
+      });
+
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      scoreDisplay.innerText = `0 / ${questionsData.length}`;
+      scoreDisplay.style.color = "#fbbf24";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabTable();
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
